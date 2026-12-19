@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cosimo Meini CV</title>
-<meta name="claude:search" content="Personal CV page of Cosimo Meini, Chief of Staff at ONIQ, with expandable experience entries, education, skills and languages. Clean look with a cobalt-to-cyan accent, a drifting aurora behind the name. Each role opens to show its achievements; switchable between English and German and between light and dark. A one-page résumé or online curriculum vitae.">
+<meta name="claude:search" content="Personal CV page of Cosimo Meini, Chief of Staff at ONIQ, with expandable experience entries, education, skills and languages. Clean look with a deep navy accent, a drifting aurora behind the name. Each role opens to show its achievements; switchable between English and German and between light and dark. A one-page résumé or online curriculum vitae.">
 <meta name="description" content="Cosimo Meini: Chief of Staff at ONIQ. Applied AI transformation, strategy and operations, business and technology.">
 <meta property="og:title" content="Cosimo Meini, Chief of Staff">
 <meta property="og:description" content="Applied AI transformation, strategy and operations, business and technology.">
@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0b0d12,#e8ebf5);--muted:light-dark(#4d5466,#a3aac0);--line:light-dark(#dfe3ee,#222a45);--zone:light-dark(#eef2ff,#111733);--acc:light-dark(#1240e0,#7b95ff);--acc2:light-dark(#0a8fc4,#4fd1ff);--a1:light-dark(rgba(18,64,224,.20),rgba(70,100,255,.34));--a2:light-dark(rgba(0,170,220,.18),rgba(0,170,230,.26));--a3:light-dark(rgba(90,130,255,.14),rgba(40,80,220,.30));--past:light-dark(#0b0d12,#c9cfe3);--disp:"Space Grotesk","Segoe UI",system-ui,sans-serif;--body:"Inter","Segoe UI",system-ui,sans-serif}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0b0d12,#e8ebf5);--muted:light-dark(#4d5466,#a3aac0);--line:light-dark(#dfe3ee,#222a45);--zone:light-dark(#eef2ff,#111733);--acc:light-dark(#1c3578,#9db1f0);--acc2:light-dark(#2b5f86,#7cc0dc);--a1:light-dark(rgba(28,53,120,.16),rgba(40,70,160,.34));--a2:light-dark(rgba(43,95,134,.13),rgba(30,90,130,.26));--a3:light-dark(rgba(60,80,150,.10),rgba(25,45,110,.32));--past:light-dark(#0b0d12,#c9cfe3);--disp:"Space Grotesk","Segoe UI",system-ui,sans-serif;--body:"Inter","Segoe UI",system-ui,sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
@@ -28,15 +28,15 @@ html.vt::view-transition-old(root),html.vt::view-transition-new(root){animation:
 <body>
 
 <style>
-.strip{position:sticky;top:0;z-index:10;color:#fff;background:linear-gradient(100deg,rgba(18,64,224,.9) 0%,rgba(36,84,232,.88) 45%,rgba(7,94,149,.9) 100%);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);box-shadow:0 1px 0 rgba(255,255,255,.18) inset,0 10px 30px -12px rgba(18,64,224,.45)}
-.strip::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,#7ee7ff,#fff 60%,#9fb4ff);transform:scaleX(0);transform-origin:0 50%}
+.strip{position:sticky;top:0;z-index:10;color:#fff;background:linear-gradient(100deg,rgba(10,22,58,.92) 0%,rgba(20,42,98,.9) 50%,rgba(12,44,74,.92) 100%);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);box-shadow:0 1px 0 rgba(255,255,255,.18) inset,0 10px 30px -12px rgba(10,22,58,.5)}
+.strip::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,#8fb3d9,#fff 60%,#b9c6ee);transform:scaleX(0);transform-origin:0 50%}
 @supports (animation-timeline:scroll()){.strip::after{animation:prog linear both;animation-timeline:scroll(root)}}
 @keyframes prog{to{transform:scaleX(1)}}
 .strip .in{display:flex;align-items:center;justify-content:flex-end;gap:12px;min-height:56px}
 .ctl{display:flex;gap:6px;align-items:center}
 .ctl button{font:500 14px var(--body);color:#fff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.3);border-radius:8px;min-width:44px;height:36px;padding:0 10px;cursor:pointer;display:grid;place-items:center;transition:background .2s,border-color .2s}
 .ctl button:hover{background:rgba(255,255,255,.12)}
-.ctl button[aria-pressed=true]{background:#fff;color:#1240e0;border-color:#fff}
+.ctl button[aria-pressed=true]{background:#fff;color:#14296a;border-color:#fff}
 .ctl button:focus-visible{outline-color:#fff}
 .ctl .sep{width:1px;height:22px;background:rgba(255,255,255,.3);margin:0 4px}
 .ctl svg{width:18px;height:18px}
@@ -127,7 +127,7 @@ html{interpolate-size:allow-keywords}
 .chev::before{content:"";width:7px;height:7px;border-right:1.8px solid var(--muted);border-bottom:1.8px solid var(--muted);transform:translateY(-2px) rotate(45deg)}
 .job summary:hover .chev{border-color:var(--acc)}
 .job[open] .chev{transform:rotate(180deg);background:linear-gradient(135deg,var(--acc),var(--acc2));border-color:transparent;box-shadow:0 6px 18px -6px var(--acc)}
-.job[open] .chev::before{border-color:#fff}
+.job[open] .chev::before{border-color:var(--bg)}
 .job::details-content{block-size:0;overflow:hidden;transition:block-size .3s ease,content-visibility .3s allow-discrete}
 .job[open]::details-content{block-size:auto}
 .bd{padding:0 64px 26px 198px}
@@ -147,7 +147,7 @@ html{interpolate-size:allow-keywords}
   <h2 id="xp" data-de="Berufserfahrung">Experience</h2>
   <div class="list">
 
-    <details class="job lead" open>
+    <details class="job lead">
       <summary>
         <p class="when"><span data-de="Sep 2026 – heute">Sep 2026 – present</span><br><span class="live" data-de="Aktuell">Current</span></p>
         <div class="hd"><h3>Chief of Staff</h3><p class="org" data-de="ONIQ · KI-Startup">ONIQ · AI startup</p><ul class="chips"><li>AI Transformation</li><li>Founders’ Office</li><li>Org Design</li><li>People Ops</li><li>Business Development</li></ul></div>
@@ -275,14 +275,16 @@ html{interpolate-size:allow-keywords}
   const root = document.documentElement;
   const els = [...document.querySelectorAll('[data-de]')];
   els.forEach(el => { el.dataset.en = el.textContent; });
-  const store = (k, v) => { try { v === undefined ? (v = localStorage.getItem(k)) : localStorage.setItem(k, v); } catch (e) { v = null; } return v; };
+  // every load starts fresh: top of page, English, dark, all roles closed
+  try { history.scrollRestoration = 'manual'; } catch (e) {}
+  const toTop = () => scrollTo(0, 0);
+  toTop(); addEventListener('load', toTop); addEventListener('pageshow', toTop);
 
   const setLang = lang => {
     root.lang = lang;
     els.forEach(el => { el.textContent = el.dataset[lang]; });
     document.getElementById('en').setAttribute('aria-pressed', lang === 'en');
     document.getElementById('de').setAttribute('aria-pressed', lang === 'de');
-    store('cv-lang', lang);
   };
 
   const isDark = () => root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
@@ -298,7 +300,7 @@ html{interpolate-size:allow-keywords}
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   const themeBtn = document.getElementById('theme');
   themeBtn.addEventListener('click', () => {
-    const flip = () => { root.dataset.theme = isDark() ? 'light' : 'dark'; store('cv-theme', root.dataset.theme); };
+    const flip = () => { root.dataset.theme = isDark() ? 'light' : 'dark'; };
     if (!document.startViewTransition || still.matches) return flip();
     const b = themeBtn.getBoundingClientRect(), x = b.left + b.width / 2, y = b.top + b.height / 2;
     const r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
@@ -311,8 +313,8 @@ html{interpolate-size:allow-keywords}
 
   document.getElementById('en').addEventListener('click', () => langSwap('en'));
   document.getElementById('de').addEventListener('click', () => langSwap('de'));
-  const t = store('cv-theme'); if (t === 'light' || t === 'dark') { root.dataset.theme = t; }
-  if (store('cv-lang') === 'de') setLang('de');
+  root.dataset.theme = 'dark';
+  document.querySelectorAll('details.job').forEach(d => d.open = false);
 }
 </script>
 </body>
