@@ -1,780 +1,319 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Cosimo Meini — CV</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <style>
-    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-
-    /* ---- THEME VARIABLES ---- */
-    :root {
-      --teal: #06d6a0;
-      --teal-dim: rgba(6, 214, 160, 0.15);
-      --teal-glow: rgba(6, 214, 160, 0.25);
-      --font-body: 'Outfit', sans-serif;
-      --font-mono: 'JetBrains Mono', monospace;
-    }
-
-    [data-theme="dark"] {
-      --bg-primary: #0b1120;
-      --bg-card: #111827;
-      --bg-card-hover: #1a2335;
-      --text-primary: #e2e8f0;
-      --text-secondary: #94a3b8;
-      --text-muted: #64748b;
-      --text-heading: #fff;
-      --border: rgba(148, 163, 184, 0.08);
-      --about-tag-border: rgba(226, 232, 240, 0.1);
-      --about-tag-bg: rgba(226, 232, 240, 0.05);
-      --about-tag-bg-hover: rgba(226, 232, 240, 0.1);
-      --glow-1: rgba(6, 214, 160, 0.06);
-      --glow-2: rgba(6, 214, 160, 0.03);
-      --toggle-bg: rgba(148, 163, 184, 0.1);
-      --toggle-bg-hover: rgba(148, 163, 184, 0.18);
-      --chevron-color: #64748b;
-    }
-
-    [data-theme="light"] {
-      --bg-primary: #f8fafc;
-      --bg-card: #ffffff;
-      --bg-card-hover: #f1f5f9;
-      --text-primary: #1e293b;
-      --text-secondary: #475569;
-      --text-muted: #94a3b8;
-      --text-heading: #0f172a;
-      --border: rgba(15, 23, 42, 0.08);
-      --about-tag-border: rgba(15, 23, 42, 0.1);
-      --about-tag-bg: rgba(15, 23, 42, 0.04);
-      --about-tag-bg-hover: rgba(15, 23, 42, 0.08);
-      --glow-1: rgba(6, 214, 160, 0.08);
-      --glow-2: rgba(6, 214, 160, 0.04);
-      --toggle-bg: rgba(15, 23, 42, 0.06);
-      --toggle-bg-hover: rgba(15, 23, 42, 0.12);
-      --chevron-color: #94a3b8;
-    }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      background: var(--bg-primary);
-      color: var(--text-primary);
-      font-family: var(--font-body);
-      line-height: 1.7;
-      min-height: 100vh;
-      overflow-x: hidden;
-      -webkit-tap-highlight-color: transparent;
-      -webkit-text-size-adjust: 100%;
-      transition: background 0.35s, color 0.35s;
-    }
-
-    body::before {
-      content: '';
-      position: fixed;
-      inset: 0;
-      background:
-        radial-gradient(ellipse 80% 60% at 50% -20%, var(--glow-1), transparent),
-        radial-gradient(ellipse 60% 50% at 80% 100%, var(--glow-2), transparent);
-      pointer-events: none;
-      z-index: 0;
-      transition: background 0.35s;
-    }
-
-    /* ---- TOP BAR ---- */
-    .top-bar {
-      position: fixed;
-      top: 0;
-      right: 0;
-      left: 0;
-      z-index: 100;
-      display: flex;
-      justify-content: flex-end;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.75rem 1.5rem;
-      background: transparent;
-    }
-
-    .toggle-btn {
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      padding: 0.4rem 0.85rem;
-      border-radius: 999px;
-      border: none;
-      background: var(--toggle-bg);
-      color: var(--text-secondary);
-      cursor: pointer;
-      transition: background 0.25s, color 0.25s;
-      display: flex;
-      align-items: center;
-      gap: 0.4rem;
-      touch-action: manipulation;
-      -webkit-user-select: none;
-      user-select: none;
-    }
-
-    .toggle-btn:hover {
-      background: var(--toggle-bg-hover);
-      color: var(--text-primary);
-    }
-
-    .toggle-btn .icon {
-      font-size: 0.95rem;
-      line-height: 1;
-    }
-
-    .lang-btn-active {
-      background: var(--teal-dim);
-      color: var(--teal);
-    }
-
-    .container {
-      position: relative;
-      z-index: 1;
-      max-width: 820px;
-      margin: 0 auto;
-      padding: 4rem 1.5rem 6rem;
-    }
-
-    /* ---- HEADER ---- */
-    header {
-      padding-bottom: 2.5rem;
-      border-bottom: 1px solid var(--border);
-      animation: fadeUp 0.6s ease-out both;
-    }
-
-    header h1 {
-      font-size: clamp(2.4rem, 5vw, 3.2rem);
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      line-height: 1.15;
-      color: var(--text-heading);
-      transition: color 0.35s;
-    }
-
-    header h1 span { color: var(--teal); }
-
-    .tagline {
-      font-size: 1.05rem;
-      font-weight: 400;
-      color: var(--text-secondary);
-      margin-top: 0.5rem;
-      transition: color 0.35s;
-    }
-
-    /* ---- SECTIONS ---- */
-    section {
-      margin-top: 2.8rem;
-      animation: fadeUp 0.6s ease-out both;
-    }
-
-    section:nth-child(3) { animation-delay: 0.1s; }
-    section:nth-child(4) { animation-delay: 0.15s; }
-    section:nth-child(5) { animation-delay: 0.2s; }
-    section:nth-child(6) { animation-delay: 0.25s; }
-    section:nth-child(7) { animation-delay: 0.3s; }
-    section:nth-child(8) { animation-delay: 0.35s; }
-
-    .section-title {
-      font-size: 0.75rem;
-      font-family: var(--font-mono);
-      font-weight: 500;
-      text-transform: uppercase;
-      letter-spacing: 0.18em;
-      color: var(--teal);
-      margin-bottom: 1.2rem;
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-    }
-
-    .section-title::after {
-      content: '';
-      flex: 1;
-      height: 1px;
-      background: linear-gradient(to right, var(--teal-dim), transparent);
-    }
-
-    /* ---- ABOUT TAGS ---- */
-    .about-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-    }
-
-    .about-tag {
-      font-size: 0.85rem;
-      font-family: var(--font-body);
-      font-weight: 500;
-      padding: 0.45rem 1rem;
-      border-radius: 999px;
-      border: 1px solid var(--about-tag-border);
-      background: var(--about-tag-bg);
-      color: var(--text-primary);
-      transition: background 0.25s, transform 0.2s, color 0.35s, border-color 0.35s;
-    }
-
-    .about-tag:hover {
-      background: var(--about-tag-bg-hover);
-      transform: translateY(-1px);
-    }
-
-    /* ---- ENTRIES ---- */
-    .entry {
-      padding: 1.4rem 1.6rem;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--bg-card);
-      transition: background 0.3s, border-color 0.3s;
-      margin-bottom: 0.8rem;
-    }
-
-    .entry:hover {
-      background: var(--bg-card-hover);
-      border-color: rgba(6, 214, 160, 0.12);
-    }
-
-    /* Collapsible entries */
-    .entry.collapsible {
-      cursor: pointer;
-    }
-
-    .entry-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 1rem;
-      flex-wrap: wrap;
-    }
-
-    .entry-header-left {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .entry-header-right {
-      display: flex;
-      align-items: flex-start;
-      gap: 0.75rem;
-      flex-shrink: 0;
-    }
-
-    .entry-role {
-      font-size: 1.05rem;
-      font-weight: 600;
-      color: var(--text-heading);
-      transition: color 0.35s;
-    }
-
-    .entry-company {
-      font-size: 0.9rem;
-      color: var(--teal);
-      margin-top: 0.1rem;
-    }
-
-    .entry-date {
-      font-size: 0.78rem;
-      font-family: var(--font-mono);
-      color: var(--text-muted);
-      white-space: nowrap;
-      padding-top: 0.15rem;
-      transition: color 0.35s;
-    }
-
-    .chevron {
-      width: 18px;
-      height: 18px;
-      stroke: var(--chevron-color);
-      stroke-width: 2.5;
-      fill: none;
-      transition: transform 0.3s ease, stroke 0.35s;
-      flex-shrink: 0;
-      margin-top: 0.25rem;
-    }
-
-    .entry.open .chevron {
-      transform: rotate(180deg);
-      stroke: var(--teal);
-    }
-
-    .entry-collapsible {
-      max-height: 0;
-      overflow: hidden;
-      transition: max-height 0.35s ease;
-    }
-
-    .entry.open .entry-collapsible {
-      max-height: 500px;
-    }
-
-    .entry-desc {
-      margin-top: 0.7rem;
-      font-size: 0.88rem;
-      color: var(--text-secondary);
-      line-height: 1.7;
-      transition: color 0.35s;
-    }
-
-    .entry-desc ul {
-      list-style: none;
-      padding: 0;
-    }
-
-    .entry-desc li {
-      padding-left: 1.2rem;
-      position: relative;
-      margin-bottom: 0.25rem;
-    }
-
-    .entry-desc li::before {
-      content: '\25B8';
-      position: absolute;
-      left: 0;
-      color: var(--teal);
-      font-size: 0.85rem;
-    }
-
-    .entry-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.35rem;
-      margin-top: 0.6rem;
-    }
-
-    .entry-tag {
-      font-size: 0.7rem;
-      font-family: var(--font-mono);
-      padding: 0.25rem 0.65rem;
-      border-radius: 999px;
-      border: 1px solid rgba(6, 214, 160, 0.15);
-      background: rgba(6, 214, 160, 0.08);
-      color: var(--teal);
-    }
-
-    /* ---- SKILLS ---- */
-    .skills-category { margin-bottom: 1rem; }
-
-    .skills-category-title {
-      font-size: 0.78rem;
-      font-family: var(--font-mono);
-      color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      margin-bottom: 0.45rem;
-      transition: color 0.35s;
-    }
-
-    .skills-grid {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.45rem;
-    }
-
-    .skill-tag {
-      font-size: 0.8rem;
-      font-family: var(--font-mono);
-      padding: 0.4rem 0.9rem;
-      border-radius: 999px;
-      border: 1px solid rgba(6, 214, 160, 0.2);
-      background: var(--teal-dim);
-      color: var(--teal);
-      transition: background 0.25s, transform 0.2s;
-    }
-
-    .skill-tag:hover {
-      background: var(--teal-glow);
-      transform: translateY(-1px);
-    }
-
-    /* ---- LANGUAGES ---- */
-    .lang-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-      gap: 0.8rem;
-    }
-
-    .lang-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 0.85rem 1.2rem;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--bg-card);
-      transition: background 0.35s, border-color 0.35s;
-    }
-
-    .lang-name { font-weight: 500; font-size: 0.95rem; }
-    .lang-level { font-size: 0.78rem; font-family: var(--font-mono); color: var(--text-muted); transition: color 0.35s; }
-
-    /* ---- ANIMATIONS ---- */
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(20px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-
-    /* ---- RESPONSIVE ---- */
-    @media (max-width: 600px) {
-      .container { padding: 3.5rem 1rem 4rem; }
-      .top-bar { padding: 0.6rem 1rem; }
-
-      header h1 { font-size: 2rem; }
-      .tagline { font-size: 0.92rem; }
-
-      section { margin-top: 2.2rem; }
-      .section-title { margin-bottom: 1rem; }
-
-      .about-tags { gap: 0.4rem; }
-      .about-tag { font-size: 0.8rem; padding: 0.38rem 0.85rem; }
-
-      .entry { padding: 1.1rem 1.2rem; margin-bottom: 0.7rem; }
-      .entry-header { flex-direction: column; gap: 0.2rem; }
-      .entry-header-right { justify-content: space-between; width: 100%; }
-      .entry-role { font-size: 0.98rem; }
-      .entry-company { font-size: 0.85rem; }
-      .entry-date { font-size: 0.75rem; margin-top: 0.15rem; }
-      .entry-desc { font-size: 0.85rem; }
-      .entry-desc li { margin-bottom: 0.3rem; }
-      .entry-tags { gap: 0.3rem; }
-      .entry-tag { font-size: 0.68rem; padding: 0.22rem 0.55rem; }
-
-      .skills-category-title { font-size: 0.72rem; }
-      .skill-tag { font-size: 0.75rem; padding: 0.35rem 0.75rem; }
-
-      .lang-grid { grid-template-columns: 1fr; }
-      .lang-item { padding: 0.75rem 1rem; }
-      .lang-name { font-size: 0.9rem; }
-    }
-
-    @media (max-width: 380px) {
-      .container { padding: 3.2rem 0.75rem 3rem; }
-      header h1 { font-size: 1.75rem; }
-      .about-tag { font-size: 0.75rem; padding: 0.32rem 0.7rem; }
-      .entry { padding: 1rem; }
-      .entry-role { font-size: 0.92rem; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cosimo Meini CV</title>
+<meta name="claude:search" content="Personal CV page of Cosimo Meini, Chief of Staff at ONIQ, with expandable experience entries, education, skills and languages. Clean look with a cobalt-to-cyan accent, a drifting aurora behind the name. Each role opens to show its achievements; switchable between English and German and between light and dark. A one-page résumé or online curriculum vitae.">
+<meta name="description" content="Cosimo Meini: Chief of Staff at ONIQ. Applied AI transformation, strategy and operations, business and technology.">
+<meta property="og:title" content="Cosimo Meini, Chief of Staff">
+<meta property="og:description" content="Applied AI transformation, strategy and operations, business and technology.">
+<meta property="og:type" content="profile">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0b0d12,#e8ebf5);--muted:light-dark(#4d5466,#a3aac0);--line:light-dark(#dfe3ee,#222a45);--zone:light-dark(#eef2ff,#111733);--acc:light-dark(#1240e0,#7b95ff);--acc2:light-dark(#0a8fc4,#4fd1ff);--a1:light-dark(rgba(18,64,224,.20),rgba(70,100,255,.34));--a2:light-dark(rgba(0,170,220,.18),rgba(0,170,230,.26));--a3:light-dark(rgba(90,130,255,.14),rgba(40,80,220,.30));--past:light-dark(#0b0d12,#c9cfe3);--disp:"Space Grotesk","Segoe UI",system-ui,sans-serif;--body:"Inter","Segoe UI",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 var(--body);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--disp);text-wrap:balance}
+.in{max-width:1040px;margin:0 auto;padding-inline:max(20px,4vw)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+html.vt::view-transition-old(root),html.vt::view-transition-new(root){animation:none;mix-blend-mode:normal}
+</style>
 </head>
 <body>
 
-  <!-- TOP BAR -->
-  <div class="top-bar">
-    <button class="toggle-btn" id="themeToggle" aria-label="Toggle theme">
-      <span class="icon" id="themeIcon">&#9790;</span>
-    </button>
-    <button class="toggle-btn lang-btn-active" id="langEN">EN</button>
-    <button class="toggle-btn" id="langDE">DE</button>
+<style>
+.strip{position:sticky;top:0;z-index:10;color:#fff;background:linear-gradient(100deg,rgba(18,64,224,.9) 0%,rgba(36,84,232,.88) 45%,rgba(7,94,149,.9) 100%);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);box-shadow:0 1px 0 rgba(255,255,255,.18) inset,0 10px 30px -12px rgba(18,64,224,.45)}
+.strip::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,#7ee7ff,#fff 60%,#9fb4ff);transform:scaleX(0);transform-origin:0 50%}
+@supports (animation-timeline:scroll()){.strip::after{animation:prog linear both;animation-timeline:scroll(root)}}
+@keyframes prog{to{transform:scaleX(1)}}
+.strip .in{display:flex;align-items:center;justify-content:flex-end;gap:12px;min-height:56px}
+.ctl{display:flex;gap:6px;align-items:center}
+.ctl button{font:500 14px var(--body);color:#fff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.3);border-radius:8px;min-width:44px;height:36px;padding:0 10px;cursor:pointer;display:grid;place-items:center;transition:background .2s,border-color .2s}
+.ctl button:hover{background:rgba(255,255,255,.12)}
+.ctl button[aria-pressed=true]{background:#fff;color:#1240e0;border-color:#fff}
+.ctl button:focus-visible{outline-color:#fff}
+.ctl .sep{width:1px;height:22px;background:rgba(255,255,255,.3);margin:0 4px}
+.ctl svg{width:18px;height:18px}
+.ctl .sun{display:none}
+:root[data-theme=dark] .ctl .sun{display:block}:root[data-theme=dark] .ctl .moon{display:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .ctl .sun{display:block}:root:not([data-theme=light]) .ctl .moon{display:none}}
+</style>
+<div class="strip"><div class="in">
+  <div class="ctl">
+    <button id="theme" type="button" aria-label="Toggle light or dark theme"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+    <span class="sep" aria-hidden="true"></span>
+    <button id="en" type="button" aria-pressed="true" lang="en">EN</button>
+    <button id="de" type="button" aria-pressed="false" lang="de">DE</button>
   </div>
+</div></div>
 
-  <div class="container">
+<style>
+.hero{position:relative;isolation:isolate;overflow:hidden;margin-top:-56px;padding-top:56px}
+.aur{position:absolute;inset:0;z-index:-3;pointer-events:none}
+.aur i{position:absolute;width:62vmax;height:62vmax;border-radius:50%;will-change:transform}
+.aur i:nth-child(1){background:radial-gradient(closest-side,var(--a1),transparent);top:-34vmax;left:-18vmax;animation:d1 22s ease-in-out infinite alternate}
+.aur i:nth-child(2){background:radial-gradient(closest-side,var(--a2),transparent);top:-30vmax;right:-22vmax;animation:d2 27s ease-in-out infinite alternate}
+.aur i:nth-child(3){background:radial-gradient(closest-side,var(--a3),transparent);top:2vmax;left:28%;animation:d3 31s ease-in-out infinite alternate}
+@keyframes d1{to{transform:translate(14vmax,8vmax) scale(1.15)}}
+@keyframes d2{to{transform:translate(-12vmax,10vmax) scale(.9)}}
+@keyframes d3{to{transform:translate(10vmax,-8vmax) scale(1.2)}}
+.hero::after{content:"";position:absolute;inset:auto 0 0;height:110px;background:linear-gradient(transparent,var(--bg));z-index:-1;pointer-events:none}
+header{padding-block:clamp(48px,8vw,104px) clamp(36px,5vw,60px)}
+header h1{width:fit-content;padding-bottom:.06em;font-size:clamp(44px,7.6vw,72px);font-weight:700;line-height:1.02;letter-spacing:-.035em;background:linear-gradient(100deg,var(--ink) 25%,color-mix(in srgb,var(--acc) 70%,var(--ink)) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.now{margin-top:18px;font:600 clamp(18px,2.4vw,22px)/1.3 var(--disp)}
+.now span.co{background:linear-gradient(90deg,var(--acc),var(--acc2),var(--acc));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 6s linear infinite}
+@keyframes sheen{to{background-position:-200% 0}}
+.now .sub{color:var(--muted);font-weight:500}
+.tag{margin-top:10px;color:var(--muted);font-size:17px;max-width:72ch}
+.focus{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px;list-style:none;font-size:14.5px;color:var(--ink);max-width:860px}
+.focus li{display:flex;align-items:center;gap:8px;padding:6px 13px;border-radius:999px;border:1px solid color-mix(in srgb,var(--acc) 18%,var(--line));background:color-mix(in srgb,var(--bg) 62%,transparent)}
+@media(max-width:600px){.focus{gap:6px}.focus li{font-size:13.5px;padding:4px 10px;gap:6px}}
+@media (prefers-reduced-motion:no-preference){
+  header h1,.now,.tag,.focus{animation:up .9s cubic-bezier(.2,.8,.2,1) both}
+  .now{animation-delay:.12s}.tag{animation-delay:.26s}.focus{animation-delay:.34s}
+  .now span.co{animation:sheen 6s linear infinite}
+}
+@keyframes up{from{opacity:0;transform:translateY(.5em)}}
+</style>
+<div class="hero">
+<div class="aur" aria-hidden="true"><i></i><i></i><i></i></div>
+<header class="in">
+  <h1>Cosimo Meini</h1>
+  <p class="now"><span data-de="Chief of Staff bei">Chief of Staff at</span> <span class="co">ONIQ</span> <span class="sub">· AI-powered excellence</span></p>
+  <p class="tag" data-de="Applied-AI-Transformation · Strategie & Operations · Business ↔ Technologie">Applied AI transformation · Strategy & operations · Business ↔ technology</p>
+  <ul class="focus">
+    <li data-de="9+ Jahre Business- & IT-Transformation">9+ years business & IT transformation</li>
+    <li data-de="Business ↔ IT-Brücke">Business ↔ IT bridge</li>
+    <li data-de="CEO- & CFO-Beratung">CEO & CFO advisory</li>
+    <li data-de="Target Operating Model Design">Target operating model design</li>
+    <li data-de="Cross-funktionale Führung">Cross-functional leadership</li>
+    <li data-de="C-Suite Stakeholder-Management">C-suite stakeholder management</li>
+    <li data-de="Angewandte KI in der Praxis">Applied AI in practice</li>
+    <li data-de="End-to-End-Umsetzung">End-to-end delivery</li>
+  </ul>
+</header>
+</div>
 
-    <!-- HEADER -->
-    <header>
-      <h1>Cosimo <span>Meini</span></h1>
-      <p class="tagline" data-en="Finance Transformation &middot; Business &amp; IT Integration &middot; Strategy &amp; Digital Innovation" data-de="Finance-Transformation &middot; Business &amp; IT-Integration &middot; Strategie &amp; Digitale Innovation"></p>
-    </header>
+<style>
+main{padding-block:clamp(8px,1.5vw,16px) 24px}
+section.blk{display:grid;gap:18px;padding-bottom:clamp(32px,4vw,52px)}
+section.blk>h2{font-size:22px;font-weight:600;letter-spacing:-.01em;line-height:1.2;display:flex;align-items:center;gap:16px}
+section.blk>h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,color-mix(in srgb,var(--acc) 45%,transparent),transparent 70%)}
+.list{display:grid}
+html{interpolate-size:allow-keywords}
+.job{position:relative;isolation:isolate;margin-inline:-16px;padding-inline:16px;border-radius:16px}
+.job+.job::after{content:"";position:absolute;top:0;left:16px;right:16px;height:1px;background:var(--line)}
+.job::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:radial-gradient(420px circle at var(--x,70%) var(--y,40px),color-mix(in srgb,var(--acc) 12%,transparent),transparent 70%);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--acc) 22%,transparent);opacity:0;transition:opacity .3s}
+.job:hover::before{opacity:1}
+.job[open]::before{opacity:.6}
+.job:hover+.job::after,.job[open]+.job::after{opacity:0}
+.job summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr) 36px;gap:6px 28px;padding-block:22px;border-radius:12px}
+.job summary::-webkit-details-marker{display:none}
 
-    <!-- ABOUT ME -->
-    <section>
-      <h2 class="section-title" data-en="About Me" data-de="&Uuml;ber mich"></h2>
-      <div class="about-tags">
-        <span class="about-tag" data-en="9+ Years Finance Transformation" data-de="9+ Jahre Finance-Transformation"></span>
-        <span class="about-tag" data-en="Business &#8596; IT Bridge" data-de="Business &#8596; IT-Br&uuml;cke"></span>
-        <span class="about-tag" data-en="CEO &amp; CFO Advisory" data-de="CEO- &amp; CFO-Beratung"></span>
-        <span class="about-tag" data-en="Target Operating Model Design" data-de="Target Operating Model Design"></span>
-        <span class="about-tag" data-en="Cross-Functional Leadership" data-de="Cross-funktionale F&uuml;hrung"></span>
-        <span class="about-tag" data-en="C-Suite Stakeholder Management" data-de="C-Suite Stakeholder-Management"></span>
-        <span class="about-tag" data-en="AI-Powered Tooling" data-de="KI-gest&uuml;tzte Tools"></span>
-        <span class="about-tag" data-en="End-to-End Delivery" data-de="End-to-End-Umsetzung"></span>
-      </div>
-    </section>
+.when{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums;padding-top:3px}
+.when .live{display:inline-flex;align-items:center;gap:6px;margin-top:6px;font-weight:600;color:var(--acc)}
+.when .live::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--acc);animation:pulse 2.2s ease-out infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--acc) 60%,transparent)}80%,100%{box-shadow:0 0 0 9px transparent}}
+.job h3{font-size:19px;font-weight:600;line-height:1.3;letter-spacing:-.01em;transition:color .2s}
+.job summary:hover h3{color:var(--acc)}
+.org{font-size:15px;color:var(--acc);font-weight:500;margin-top:2px}
+.chev{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:transform .3s,background .2s,border-color .2s}
+.chev::before{content:"";width:7px;height:7px;border-right:1.8px solid var(--muted);border-bottom:1.8px solid var(--muted);transform:translateY(-2px) rotate(45deg)}
+.job summary:hover .chev{border-color:var(--acc)}
+.job[open] .chev{transform:rotate(180deg);background:linear-gradient(135deg,var(--acc),var(--acc2));border-color:transparent;box-shadow:0 6px 18px -6px var(--acc)}
+.job[open] .chev::before{border-color:#fff}
+.job::details-content{block-size:0;overflow:hidden;transition:block-size .3s ease,content-visibility .3s allow-discrete}
+.job[open]::details-content{block-size:auto}
+.bd{padding:0 64px 26px 198px}
+.pts{list-style:none;display:grid;gap:7px;font-size:15.5px;max-width:68ch}
+.pts li{position:relative;padding-left:18px}
+.pts li::before{content:"";position:absolute;left:0;top:.72em;width:8px;height:1.5px;background:linear-gradient(90deg,var(--acc),var(--acc2))}
+@media (prefers-reduced-motion:no-preference){.job[open] .pts li{animation:slide .45s cubic-bezier(.2,.8,.2,1) both}.job[open] .pts li:nth-child(2){animation-delay:.06s}.job[open] .pts li:nth-child(3){animation-delay:.12s}}
+@keyframes slide{from{opacity:0;transform:translateX(-10px)}}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;list-style:none}
+.chips li{font-size:13px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 10px;background:color-mix(in srgb,var(--bg) 70%,transparent)}
+.job.lead h3{font-size:22px}
+@media(max-width:760px){.job summary{grid-template-columns:minmax(0,1fr) 34px}.when{grid-column:1/-1;padding-top:0}.bd{padding:0 0 22px}}
+</style>
+<main class="in">
 
-    <!-- EXPERIENCE -->
-    <section>
-      <h2 class="section-title" data-en="Experience" data-de="Berufserfahrung"></h2>
+<section class="blk" aria-labelledby="xp">
+  <h2 id="xp" data-de="Berufserfahrung">Experience</h2>
+  <div class="list">
 
-      <!-- SunExpress -->
-      <div class="entry collapsible" onclick="this.classList.toggle('open')">
-        <div class="entry-header">
-          <div class="entry-header-left">
-            <div class="entry-role" data-en="Senior Lead Corporate Office (Assistant to the CEO)" data-de="Senior Lead Corporate Office (Assistent des CEO)"></div>
-            <div class="entry-company">SunExpress (Lufthansa &amp; Turkish Airlines JV) &middot; Frankfurt</div>
-          </div>
-          <div class="entry-header-right">
-            <div class="entry-date" data-en="Mar 2025 &mdash; Present" data-de="M&auml;r 2025 &mdash; Heute"></div>
-            <svg class="chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
-          </div>
-        </div>
-        <div class="entry-collapsible">
-          <div class="entry-desc">
-            <ul>
-              <li data-en="CEO advisory on strategy, risk framing, and Board-level communications" data-de="CEO-Beratung zu Strategie, Risikoeinsch&auml;tzung und Vorstandskommunikation"></li>
-              <li data-en="Reporting infrastructure overhaul: static PDFs &#8594; automated QlikSense dashboards" data-de="Umbau der Reporting-Infrastruktur: statische PDFs &#8594; automatisierte QlikSense-Dashboards"></li>
-              <li data-en="AI briefing agent design &mdash; architecture complete, in testing" data-de="Design eines KI-Briefing-Agenten &mdash; Architektur abgeschlossen, in der Testphase"></li>
-            </ul>
-          </div>
-        </div>
-        <div class="entry-tags">
-          <span class="entry-tag">CEO Advisory</span>
-          <span class="entry-tag">QlikSense</span>
-          <span class="entry-tag">AI Agents</span>
-          <span class="entry-tag">Transformation</span>
-        </div>
-      </div>
+    <details class="job lead" open>
+      <summary>
+        <p class="when"><span data-de="Sep 2026 – heute">Sep 2026 – present</span><br><span class="live" data-de="Aktuell">Current</span></p>
+        <div class="hd"><h3>Chief of Staff</h3><p class="org" data-de="ONIQ · KI-Startup">ONIQ · AI startup</p><ul class="chips"><li>AI Transformation</li><li>Founders’ Office</li><li>Org Design</li><li>People Ops</li><li>Business Development</li></ul></div>
+        <span class="chev" aria-hidden="true"></span>
+      </summary>
+      <div class="bd"><ul class="pts">
+          <li data-de="Rechte Hand der Gründer für Strategie und Organisation: Neuaufstellung von Sales & Customer Ops geleitet und People Ops übernommen, von Benefits bis Recruiting und Onboarding">Founders’ right hand on strategy and organization: led the Sales & Customer Ops restructuring and took over People Ops, from benefits to recruiting and onboarding</li>
+          <li data-de="Unternehmensweite KI-Transformation: KI-Reporting- & BI-Plattform (BigQuery + Gemini) aufgebaut sowie KI-Agenten für Sales-Reporting, CRM-Pflege und Change Requests; KI-Governance eingeführt">Company-wide AI transformation: built an AI reporting & BI platform (BigQuery + Gemini) and AI agents that now run sales reporting, CRM hygiene and change requests; set up AI governance</li>
+          <li data-de="Vertrieb & Partnerschaften: strategische Partnerschaft mit einem globalen Enterprise-Software-Anbieter vom Pitch bis zum unterzeichneten SOW geführt, Demo-Agenten für Kunden gebaut und die zentralen Vertriebsbotschaften neu aufgesetzt">Sales & partnerships: took a strategic partnership with a global enterprise software leader from pitch to signed SOW, built customer demo agents and reset the core sales messaging</li>
+        </ul></div>
+    </details>
 
-      <!-- Zalando -->
-      <div class="entry collapsible" onclick="this.classList.toggle('open')">
-        <div class="entry-header">
-          <div class="entry-header-left">
-            <div class="entry-role" data-en="Senior Transformation Manager FP&amp;A" data-de="Senior Transformation Manager FP&amp;A"></div>
-            <div class="entry-company">Zalando SE &middot; Berlin</div>
-          </div>
-          <div class="entry-header-right">
-            <div class="entry-date" data-en="May 2021 &mdash; Feb 2025" data-de="Mai 2021 &mdash; Feb 2025"></div>
-            <svg class="chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
-          </div>
-        </div>
-        <div class="entry-collapsible">
-          <div class="entry-desc">
-            <ul>
-              <li data-en="Full financial data migration (P&amp;L, BS, CF, tax) to SAP Analytics Cloud + group-wide reporting redesign" data-de="Vollst&auml;ndige Finanzdatenmigration (GuV, Bilanz, CF, Steuern) zu SAP Analytics Cloud + konzernweites Reporting-Redesign"></li>
-              <li data-en="2-year Transformation: TOM design, E2E budgeting, KPI framework &mdash; 50+ person team" data-de="2-Jahres-Transformation: TOM-Design, E2E-Budgetierung, KPI-Framework &mdash; 50+ Personen Team"></li>
-              <li data-en="Hyper care rollout for 150+ stakeholders incl. AI chatbot for go-live support" data-de="Hyper-Care-Rollout f&uuml;r 150+ Stakeholder inkl. KI-Chatbot f&uuml;r Go-Live-Support"></li>
-            </ul>
-          </div>
-        </div>
-        <div class="entry-tags">
-          <span class="entry-tag">SAP Analytics Cloud</span>
-          <span class="entry-tag">Transformation</span>
-          <span class="entry-tag">TOM</span>
-          <span class="entry-tag">Change Management</span>
-          <span class="entry-tag">CFO Advisory</span>
-        </div>
-      </div>
+    <details class="job">
+      <summary>
+        <p class="when" data-de="Mär 2025 – Aug 2026">Mar 2025 – Aug 2026</p>
+        <div class="hd"><h3 data-de="Senior Lead Corporate Office (Assistent des CEO)">Senior Lead Corporate Office (Assistant to the CEO)</h3><p class="org">SunExpress (Lufthansa & Turkish Airlines JV) · Frankfurt</p><ul class="chips"><li>CEO Advisory</li><li>QlikSense</li><li>AI Agents</li><li>Transformation</li></ul></div>
+        <span class="chev" aria-hidden="true"></span>
+      </summary>
+      <div class="bd"><ul class="pts">
+          <li data-de="CEO-Beratung zu Strategie, Risikoeinschätzung und Vorstandskommunikation">CEO advisory on strategy, risk framing and board-level communications</li>
+          <li data-de="Umbau der Reporting-Infrastruktur: statische PDFs → automatisierte QlikSense-Dashboards">Reporting infrastructure overhaul: static PDFs → automated QlikSense dashboards</li>
+          <li data-de="Design eines KI-Briefing-Agenten: Architektur abgeschlossen, in der Testphase">AI briefing agent design: architecture complete, in testing</li>
+        </ul></div>
+    </details>
 
-      <!-- Generali -->
-      <div class="entry collapsible" onclick="this.classList.toggle('open')">
-        <div class="entry-header">
-          <div class="entry-header-left">
-            <div class="entry-role" data-en="Financial Controlling &amp; Transformation Manager" data-de="Financial Controlling &amp; Transformation Manager"></div>
-            <div class="entry-company">Generali &middot; Milan</div>
-          </div>
-          <div class="entry-header-right">
-            <div class="entry-date" data-en="Apr 2020 &mdash; Apr 2021" data-de="Apr 2020 &mdash; Apr 2021"></div>
-            <svg class="chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
-          </div>
-        </div>
-        <div class="entry-collapsible">
-          <div class="entry-desc">
-            <ul>
-              <li data-en="FP&amp;A cloud migration to AWS + automated Power BI dashboards for C-suite" data-de="FP&amp;A-Cloud-Migration zu AWS + automatisierte Power BI-Dashboards f&uuml;r die Gesch&auml;ftsf&uuml;hrung"></li>
-              <li data-en="Planning workflow redesign enabling strategic CFO analysis" data-de="Neugestaltung der Planungsprozesse f&uuml;r strategische CFO-Analysen"></li>
-            </ul>
-          </div>
-        </div>
-        <div class="entry-tags">
-          <span class="entry-tag">AWS</span>
-          <span class="entry-tag">Power BI</span>
-          <span class="entry-tag">FP&amp;A</span>
-          <span class="entry-tag">Transformation</span>
-          <span class="entry-tag">CFO Advisory</span>
-        </div>
-      </div>
+    <details class="job">
+      <summary>
+        <p class="when">May 2021 – Feb 2025</p>
+        <div class="hd"><h3>Senior Transformation Manager FP&A</h3><p class="org">Zalando SE · Berlin</p><ul class="chips"><li>SAP Analytics Cloud</li><li>Transformation</li><li>TOM</li><li>Change Management</li><li>CFO Advisory</li></ul></div>
+        <span class="chev" aria-hidden="true"></span>
+      </summary>
+      <div class="bd"><ul class="pts">
+          <li data-de="Vollständige Finanzdatenmigration (GuV, Bilanz, CF, Steuern) zu SAP Analytics Cloud + konzernweites Reporting-Redesign">Full financial data migration (P&L, BS, CF, tax) to SAP Analytics Cloud + group-wide reporting redesign</li>
+          <li data-de="2-Jahres-Transformation: TOM-Design, E2E-Budgetierung, KPI-Framework, Team mit 50+ Personen">2-year transformation: TOM design, E2E budgeting, KPI framework, 50+ person team</li>
+          <li data-de="Hyper-Care-Rollout für 150+ Stakeholder inkl. KI-Chatbot für Go-Live-Support">Hyper care rollout for 150+ stakeholders incl. AI chatbot for go-live support</li>
+        </ul></div>
+    </details>
 
-      <!-- Accenture -->
-      <div class="entry collapsible" onclick="this.classList.toggle('open')">
-        <div class="entry-header">
-          <div class="entry-header-left">
-            <div class="entry-role" data-en="Management Consultant" data-de="Unternehmensberater"></div>
-            <div class="entry-company">Accenture &middot; Milan</div>
-          </div>
-          <div class="entry-header-right">
-            <div class="entry-date" data-en="Aug 2016 &mdash; Apr 2020" data-de="Aug 2016 &mdash; Apr 2020"></div>
-            <svg class="chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
-          </div>
-        </div>
-        <div class="entry-collapsible">
-          <div class="entry-desc">
-            <ul>
-              <li data-en="Multiple FP&amp;A transformations for top-tier clients: process redesign, KPIs, tech implementation" data-de="Mehrere FP&amp;A-Transformationen f&uuml;r erstklassige Kunden: Prozess-Redesign, KPIs, Tech-Implementierung"></li>
-              <li data-en="Primary C-suite delivery interface across full project lifecycles" data-de="Prim&auml;re Schnittstelle zur Gesch&auml;ftsf&uuml;hrung &uuml;ber gesamte Projektlaufzeiten"></li>
-            </ul>
-          </div>
-        </div>
-        <div class="entry-tags">
-          <span class="entry-tag">Consulting</span>
-          <span class="entry-tag">Financial Services</span>
-          <span class="entry-tag">E2E Delivery</span>
-          <span class="entry-tag">Transformation</span>
-          <span class="entry-tag">CFO Advisory</span>
-        </div>
-      </div>
-    </section>
+    <details class="job">
+      <summary>
+        <p class="when">Apr 2020 – Apr 2021</p>
+        <div class="hd"><h3>Financial Controlling & Transformation Manager</h3><p class="org" data-de="Generali · Mailand">Generali · Milan</p><ul class="chips"><li>AWS</li><li>Power BI</li><li>FP&A</li><li>Transformation</li><li>CFO Advisory</li></ul></div>
+        <span class="chev" aria-hidden="true"></span>
+      </summary>
+      <div class="bd"><ul class="pts">
+          <li data-de="FP&A-Cloud-Migration zu AWS + automatisierte Power BI-Dashboards für die Geschäftsführung">FP&A cloud migration to AWS + automated Power BI dashboards for the C-suite</li>
+          <li data-de="Neugestaltung der Planungsprozesse für strategische CFO-Analysen">Planning workflow redesign enabling strategic CFO analysis</li>
+        </ul></div>
+    </details>
 
-    <!-- EDUCATION -->
-    <section>
-      <h2 class="section-title" data-en="Education" data-de="Ausbildung"></h2>
-
-      <div class="entry">
-        <div class="entry-header">
-          <div class="entry-header-left">
-            <div class="entry-role">M.Sc. Business Administration</div>
-            <div class="entry-company" data-en="University of Padua &middot; Italy" data-de="Universit&auml;t Padua &middot; Italien"></div>
-          </div>
-          <div class="entry-header-right">
-            <div class="entry-date">2014 &mdash; 2016</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="entry">
-        <div class="entry-header">
-          <div class="entry-header-left">
-            <div class="entry-role" data-en="Semester Abroad &mdash; Entrepreneurship &amp; Business Planning" data-de="Auslandssemester &mdash; Entrepreneurship &amp; Business Planning"></div>
-            <div class="entry-company" data-en="University of Michigan &middot; USA" data-de="University of Michigan &middot; USA"></div>
-          </div>
-          <div class="entry-header-right">
-            <div class="entry-date">2015</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="entry">
-        <div class="entry-header">
-          <div class="entry-header-left">
-            <div class="entry-role">B.Sc. General Management</div>
-            <div class="entry-company" data-en="University of Pisa &middot; Italy" data-de="Universit&auml;t Pisa &middot; Italien"></div>
-          </div>
-          <div class="entry-header-right">
-            <div class="entry-date">2011 &mdash; 2014</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SKILLS -->
-    <section>
-      <h2 class="section-title" data-en="Skills &amp; Tools" data-de="Kompetenzen &amp; Tools"></h2>
-
-      <div class="skills-category">
-        <div class="skills-category-title" data-en="Finance Systems" data-de="Finanzsysteme"></div>
-        <div class="skills-grid">
-          <span class="skill-tag">SAP Analytics Cloud</span>
-          <span class="skill-tag">SAP S/4HANA</span>
-          <span class="skill-tag">Anaplan</span>
-          <span class="skill-tag">Jedox</span>
-          <span class="skill-tag">Oracle</span>
-        </div>
-      </div>
-
-      <div class="skills-category">
-        <div class="skills-category-title" data-en="Reporting &amp; Analytics" data-de="Reporting &amp; Analytics"></div>
-        <div class="skills-grid">
-          <span class="skill-tag">Power BI</span>
-          <span class="skill-tag">QlikSense</span>
-          <span class="skill-tag">Tableau</span>
-          <span class="skill-tag">MicroStrategy</span>
-          <span class="skill-tag">think-cell</span>
-        </div>
-      </div>
-
-      <div class="skills-category">
-        <div class="skills-category-title" data-en="AI &amp; Automation" data-de="KI &amp; Automatisierung"></div>
-        <div class="skills-grid">
-          <span class="skill-tag">Claude</span>
-          <span class="skill-tag">Google AI Studio</span>
-          <span class="skill-tag">Gemini</span>
-          <span class="skill-tag">Copilot</span>
-        </div>
-      </div>
-
-      <div class="skills-category">
-        <div class="skills-category-title" data-en="Project Management" data-de="Projektmanagement"></div>
-        <div class="skills-grid">
-          <span class="skill-tag">Asana</span>
-          <span class="skill-tag">Jira</span>
-          <span class="skill-tag">Miro</span>
-          <span class="skill-tag">Trello</span>
-          <span class="skill-tag">Scrum</span>
-          <span class="skill-tag">Kanban</span>
-          <span class="skill-tag">SAFe</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- LANGUAGES -->
-    <section>
-      <h2 class="section-title" data-en="Languages" data-de="Sprachen"></h2>
-      <div class="lang-grid">
-        <div class="lang-item">
-          <span class="lang-name" data-en="Italian" data-de="Italienisch"></span>
-          <span class="lang-level" data-en="Native" data-de="Muttersprache"></span>
-        </div>
-        <div class="lang-item">
-          <span class="lang-name" data-en="English" data-de="Englisch"></span>
-          <span class="lang-level" data-en="Fluent" data-de="Flie&szlig;end"></span>
-        </div>
-        <div class="lang-item">
-          <span class="lang-name" data-en="German" data-de="Deutsch"></span>
-          <span class="lang-level" data-en="Advanced" data-de="Fortgeschritten"></span>
-        </div>
-      </div>
-    </section>
-
-    <!-- VOLUNTEERING -->
-    <section>
-      <h2 class="section-title" data-en="Volunteering" data-de="Ehrenamt"></h2>
-      <div class="entry">
-        <div class="entry-header">
-          <div class="entry-header-left">
-            <div class="entry-role">Business Mentor</div>
-            <div class="entry-company">Cherie Blair Foundation for Women</div>
-          </div>
-          <div class="entry-header-right">
-            <div class="entry-date">2019 &mdash; 2021</div>
-          </div>
-        </div>
-      </div>
-    </section>
+    <details class="job">
+      <summary>
+        <p class="when">Aug 2016 – Apr 2020</p>
+        <div class="hd"><h3 data-de="Unternehmensberater">Management Consultant</h3><p class="org" data-de="Accenture · Mailand">Accenture · Milan</p><ul class="chips"><li>Consulting</li><li>Financial Services</li><li>E2E Delivery</li><li>Transformation</li><li>CFO Advisory</li></ul></div>
+        <span class="chev" aria-hidden="true"></span>
+      </summary>
+      <div class="bd"><ul class="pts">
+          <li data-de="Mehrere FP&A-Transformationen für erstklassige Kunden: Prozess-Redesign, KPIs, Tech-Implementierung">Multiple FP&A transformations for top-tier clients: process redesign, KPIs, tech implementation</li>
+          <li data-de="Primäre Schnittstelle zur Geschäftsführung über gesamte Projektlaufzeiten">Primary C-suite delivery interface across full project lifecycles</li>
+        </ul></div>
+    </details>
 
   </div>
+</section>
 
-  <script>
-    // ---- LANGUAGE TOGGLE ----
-    let currentLang = 'en';
+<style>
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:4px 28px}
+.it{padding-block:12px}
+.it h3{font-size:16.5px;font-weight:600;line-height:1.35}
+.it p{font-size:15px;color:var(--muted);margin-top:2px}
+.it .yr{font-variant-numeric:tabular-nums}
+.sk{display:grid;gap:18px}
+.sk h3{font:500 14px var(--body);color:var(--muted);margin-bottom:8px}
+.sk ul{display:flex;flex-wrap:wrap;gap:6px;list-style:none}
+.sk li{font-size:14.5px;font-weight:500;padding:5px 13px;border-radius:999px;background:var(--zone);color:var(--ink)}
+.lg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px}
+.lg div{padding-top:4px}
+.lg b{display:block;font:600 18px var(--disp)}
+.lg span{font-size:14.5px;color:var(--muted)}
+</style>
 
-    function setLanguage(lang) {
-      currentLang = lang;
-      document.documentElement.lang = lang;
+<section class="blk" aria-labelledby="ed">
+  <h2 id="ed" data-de="Ausbildung">Education</h2>
+  <div class="grid2">
+    <div class="it"><h3>M.Sc. Business Administration</h3><p data-de="Universität Padua · Italien · 2014 – 2016">University of Padua · Italy · 2014 – 2016</p></div>
+    <div class="it"><h3 data-de="Auslandssemester: Entrepreneurship & Business Planning">Semester abroad: Entrepreneurship & Business Planning</h3><p>University of Michigan · USA · 2015</p></div>
+    <div class="it"><h3>B.Sc. General Management</h3><p data-de="Universität Pisa · Italien · 2011 – 2014">University of Pisa · Italy · 2011 – 2014</p></div>
+  </div>
+</section>
 
-      document.querySelectorAll('[data-en]').forEach(el => {
-        el.innerHTML = el.getAttribute('data-' + lang);
-      });
+<section class="blk" aria-labelledby="sk">
+  <h2 id="sk" data-de="Kompetenzen & Tools">Skills & tools</h2>
+  <div class="sk">
+    <div><h3 data-de="KI & Entwicklung">AI & development</h3><ul><li>Claude</li><li>Claude Code</li><li>ChatGPT</li><li>Gemini</li><li>Vertex AI</li><li>Google AI Studio</li><li>Google Antigravity</li><li>Copilot</li><li>GitHub</li><li>GitLab</li></ul></div>
+    <div><h3>Data, reporting & analytics</h3><ul><li>Google BigQuery</li><li>Power BI</li><li>QlikSense</li><li>Tableau</li><li>Amplitude</li><li>MicroStrategy</li><li>think-cell</li></ul></div>
+    <div><h3 data-de="Business-Systeme">Business systems</h3><ul><li>SAP Analytics Cloud</li><li>SAP S/4HANA</li><li>Anaplan</li><li>Jedox</li><li>Oracle</li><li>Personio</li><li>Pipedrive</li></ul></div>
+    <div><h3 data-de="Projektmanagement">Project management</h3><ul><li>Asana</li><li>Jira</li><li>Miro</li><li>Trello</li><li>Scrum</li><li>Kanban</li><li>SAFe</li></ul></div>
+  </div>
+</section>
 
-      // Update button styles
-      document.getElementById('langEN').classList.toggle('lang-btn-active', lang === 'en');
-      document.getElementById('langDE').classList.toggle('lang-btn-active', lang === 'de');
-    }
+<section class="blk" aria-labelledby="la">
+  <h2 id="la" data-de="Sprachen">Languages</h2>
+  <div class="lg">
+    <div><b data-de="Italienisch">Italian</b><span data-de="Muttersprache">Native</span></div>
+    <div><b data-de="Englisch">English</b><span data-de="Fließend">Fluent</span></div>
+    <div><b data-de="Deutsch">German</b><span data-de="Fortgeschritten">Advanced</span></div>
+  </div>
+</section>
 
-    document.getElementById('langEN').addEventListener('click', () => setLanguage('en'));
-    document.getElementById('langDE').addEventListener('click', () => setLanguage('de'));
+<section class="blk" aria-labelledby="vo">
+  <h2 id="vo" data-de="Ehrenamt">Volunteering</h2>
+  <div class="grid2">
+    <div class="it"><h3>Business Mentor</h3><p>Cherie Blair Foundation for Women · 2019 – 2021</p></div>
+  </div>
+</section>
 
-    // ---- THEME TOGGLE ----
-    const themeToggle = document.getElementById('themeToggle');
-    const themeIcon = document.getElementById('themeIcon');
-    let isDark = true;
+</main>
 
-    themeToggle.addEventListener('click', () => {
-      isDark = !isDark;
-      document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
-      themeIcon.innerHTML = isDark ? '\u263E' : '\u2600';
-    });
+<style>
+@media print{.strip,.aur{display:none}.hero{margin-top:0;padding-top:0}:root{color-scheme:light}body{font-size:12pt}.job{break-inside:avoid}header{padding-top:0}}
+</style>
 
-    // ---- INIT: set language on load ----
-    setLanguage('en');
-  </script>
+<script>
+{
+  const root = document.documentElement;
+  const els = [...document.querySelectorAll('[data-de]')];
+  els.forEach(el => { el.dataset.en = el.textContent; });
+  const store = (k, v) => { try { v === undefined ? (v = localStorage.getItem(k)) : localStorage.setItem(k, v); } catch (e) { v = null; } return v; };
 
+  const setLang = lang => {
+    root.lang = lang;
+    els.forEach(el => { el.textContent = el.dataset[lang]; });
+    document.getElementById('en').setAttribute('aria-pressed', lang === 'en');
+    document.getElementById('de').setAttribute('aria-pressed', lang === 'de');
+    store('cv-lang', lang);
+  };
+
+  const isDark = () => root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+
+  addEventListener('beforeprint', () => document.querySelectorAll('details.job').forEach(d => d.open = true));
+  // spotlight on role rows
+  document.querySelector('main').addEventListener('pointermove', e => {
+    const sm = e.target.closest('.job'); if (!sm) return;
+    const r = sm.getBoundingClientRect();
+    sm.style.setProperty('--x', (e.clientX - r.left) + 'px'); sm.style.setProperty('--y', (e.clientY - r.top) + 'px');
+  });
+
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const themeBtn = document.getElementById('theme');
+  themeBtn.addEventListener('click', () => {
+    const flip = () => { root.dataset.theme = isDark() ? 'light' : 'dark'; store('cv-theme', root.dataset.theme); };
+    if (!document.startViewTransition || still.matches) return flip();
+    const b = themeBtn.getBoundingClientRect(), x = b.left + b.width / 2, y = b.top + b.height / 2;
+    const r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    root.classList.add('vt');
+    const tr = document.startViewTransition(flip);
+    tr.ready.then(() => root.animate({ clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${r}px at ${x}px ${y}px)`] }, { duration: 650, easing: 'cubic-bezier(.2,.8,.2,1)', pseudoElement: '::view-transition-new(root)' })).catch(() => {});
+    tr.finished.finally(() => root.classList.remove('vt'));
+  });
+  const langSwap = l => document.startViewTransition && !still.matches ? document.startViewTransition(() => setLang(l)) : setLang(l);
+
+  document.getElementById('en').addEventListener('click', () => langSwap('en'));
+  document.getElementById('de').addEventListener('click', () => langSwap('de'));
+  const t = store('cv-theme'); if (t === 'light' || t === 'dark') { root.dataset.theme = t; }
+  if (store('cv-lang') === 'de') setLang('de');
+}
+</script>
 </body>
 </html>
